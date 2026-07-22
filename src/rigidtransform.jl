@@ -105,6 +105,10 @@ for typename in [:PluckerMotion,:PluckerForce]
 
   @eval (-)(a::$typename{ND}) where {ND} = $typename{ND}(-a.data)
 
+  @eval (*)(c::Real,a::$typename{ND}) where {ND} = $typename{ND}(c*a.data)
+  @eval (*)(a::$typename{ND},c::Real) where {ND} = c*a
+  @eval (/)(a::$typename{ND},c::Real) where {ND} = $typename{ND}(a.data/c)
+
   @eval @propagate_inbounds getindex(A::$typename, i::Int) = A.data[i]
   @eval @propagate_inbounds getindex(A::$typename, I...) = A.data[I...]
 

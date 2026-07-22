@@ -55,6 +55,13 @@ for (listtype,listelement) in LISTS
 
 end
 
+(+)(a::PluckerMotionList,b::PluckerMotionList) = PluckerMotionList([a[i]+b[i] for i in 1:length(a)])
+(-)(a::PluckerMotionList,b::PluckerMotionList) = PluckerMotionList([a[i]-b[i] for i in 1:length(a)])
+(-)(a::PluckerMotionList) = PluckerMotionList([-a[i] for i in 1:length(a)])
+(*)(c::Real,a::PluckerMotionList) = PluckerMotionList([c*a[i] for i in 1:length(a)])
+(*)(a::PluckerMotionList,c::Real) = c*a
+(/)(a::PluckerMotionList,c::Real) = PluckerMotionList([a[i]/c for i in 1:length(a)])
+
 
 numpts(bl::BodyList) = mapreduce(numpts,+,bl;init=0)
 
